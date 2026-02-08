@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lijn van de Liefde - Kaarsen, Bedankjes & Verhuur</title>
+  <style>
+    .betaalknop {
+      background: linear-gradient(135deg, #ff69b4, #ff1493);
+      color: white;
+      font-weight: bold;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 40px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+      transition: all 0.25s ease;
+    }
+
+    .betaalknop:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 22px rgba(0, 0, 0, 0.25);
+    }
+
+    .betaalknop:active {
+      transform: scale(0.97);
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #FF69B4, #FFB6C1, #FFC0CB);
+      color: #333;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.5em;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    nav {
+      text-align: center;
+      padding: 20px;
+    }
+
+    nav button {
+      background: rgba(255, 255, 255, 0.8);
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    nav button:hover {
+      background: #FF1493;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    section {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      display: block;
+      margin: 0 auto 15px;
+    }
+
+    .product {
+      background: rgba(255, 255, 255, 0.6);
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .product h3 {
+      margin-top: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      background: #FF69B4;
+      color: white;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    .badge-verhuur {
+      background: #FF1493;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.3);
+      margin-top: 40px;
+    }
+
+    .cta {
+      font-weight: bold;
+    }
+
+    .product-foto {
+      width: 100%;
+      max-width: 350px;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    a[href^="mailto:"] {
+      color: #FF1493;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a[href^="mailto:"]:hover {
+      text-decoration: underline;
+    }
+
+    /* Chat */
+    #chat-knop {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #FF1493;
+      color: white;
+      padding: 15px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      z-index: 999;
+    }
+
+    #chat-box {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      width: 300px;
+      height: 420px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    #chat-header {
+      background: #FF1493;
+      color: white;
+      padding: 12px;
+      font-weight: bold;
+    }
+
+    #chat-messages {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+
+    #chat-input {
+      border: none;
+      padding: 12px;
+      border-top: 1px solid #ddd;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .bot {
+      background: #ffe4f0;
+      padding: 8px;
+      border-radius: 10px;
+      margin: 5px 0;
+    }
+
+    .user {
+      background: #e0e0e0;
+      padding: 8px;
+      border-radius: 10px;
+      margin: 5px 0;
+      text-align: right;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="https://i.postimg.cc/sxYD7mdF/mijn-logo2.jpg" alt="Lijn van de Liefde Logo" class="logo">
+    <h1>𝓛𝓲𝓳𝓷 𝓿𝓪𝓷 𝓭𝓮 𝓛𝓲𝓮𝓯𝓭𝓮</h1>
+    <p>Handgemaakte kaarsen, bedankjes, trouwboeketten verhuur & audio gastenboeken verhuur.</p>
+  </header>
+
+  <nav>
+    <button onclick="toonHome()">Home</button>
+    <button onclick="toonTrouwbedankjes()">Trouwbedankjes</button>
+    <button onclick="toonGeboortebedankjes()">Geboorte bedankjes</button>
+    <button onclick="toonBloemenGift()">Bloemen & Giftboxen</button>
+    <button onclick="toonVerhuur()">Verhuur</button>
+    <button onclick="toonContact()">Contact</button>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home">
+    <h2>Welkom bij Lijn van de Liefde</h2>
+    <p>Bij Lijn van de Liefde maak ik met de hand unieke kaarsen, gepersonaliseerde kaarsenboxen en <span class="cta">bedankjes voor bruiloften en geboortes</span>. Daarnaast verhuur ik prachtige <span class="cta">trouwboeketten</span> en moderne <span class="cta">audio gastenboeken</span>.</p>
+    <p>Alles wordt op maat gemaakt voor jouw speciale moment. Regio Rotterdam!</p>
+  </section>
+
+  <!-- TROUWBEDANKJES -->
+  <section id="trouwbedankjes" style="display:none;">
+    <h2>Trouwbedankjes</h2>
+    <div class="product">
+      <div class="badge">Trouw bedankjes</div>
+      <h3>💒 Bedankjes Bruiloft</h3>
+      <p>Personalisatie met namen en datum. Mini-kaarsen of boxjes voor al je gasten.</p>
+      <p><strong>Prijs per stuk:</strong> €3,85</p>
+
+      <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+        <input type="hidden" name="cmd" value="_xclick">
+        <input type="hidden" name="business" value="lijnvandeliefde@gmail.com">
+        <input type="hidden" name="item_name" value="Trouw bedankjes kaars">
+        <input type="hidden" name="amount" value="3.85">
+        <input type="hidden" name="currency_code" value="EUR">
+
+        <label>Aantal (min. 10):</label><br>
+        <input type="number" name="quantity" value="10" min="10"
+          style="padding:8px; width:80px; border-radius:10px; border:1px solid #ccc; margin-bottom:10px;">
+
+        <br>
+        <input type="submit" value="Bestellen & betalen" class="betaalknop">
+      </form>
+    </div>
+  </section>
+
+  <!-- GEBOORTE BEDANKJES -->
+  <section id="geboortebedankjes" style="display:none;">
+    <h2>Geboorte bedankjes</h2>
+    <div class="product">
+      <div class="badge">Geboorte bedankjes</div>
+      <h3>👶 Bedankjes Geboorte</h3>
+      <p>Naam baby + geboortedatum op kaarsje. Roze, blauw of neutraal.</p>
+      <p><strong>Prijs per stuk:</strong> €3,85</p>
+
+      <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+        <input type="hidden" name="cmd" value="_xclick">
+        <input type="hidden" name="business" value="lijnvandeliefde@gmail.com">
+        <input type="hidden" name="item_name" value="Geboorte bedankjes kaars">
+        <input type="hidden" name="amount" value="3.85">
+        <input type="hidden" name="currency_code" value="EUR">
+
+        <label>Aantal (min. 10):</label><br>
+        <input type="number" name="quantity" value="10" min="10"
+          style="padding:8px; width:80px; border-radius:10px; border:1px solid #ccc; margin-bottom:10px;">
+
+        <br>
+        <input type="submit" value="Bestellen & betalen" class="betaalknop">
+      </form>
+    </div>
+  </section>
+
+  <!-- BLOEMEN & GIFTBOXEN -->
+  <section id="bloemen-gift" style="display:none;">
+    <h2>Bloemen & Giftboxen</h2>
+
+    <!-- Handgemaakte kaarsen -->
+    <div class="product">
+      <div class="badge">Kaarsen</div>
+      <h3>✨ Handgemaakte Kaarsen</h3>
+      <p>Verschillende vormen, maten en kleuren. Keuze uit diverse geuren, met of zonder tekst/label.</p>
+      <p><strong>Ideaal als:</strong> cadeau, decoratie of klein bedankje.</p>
+      <p><strong>Prijs per stuk:</strong> €3,85</p>
+
+      <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+        <input type="hidden" name="cmd" value="_xclick">
+        <input type="hidden" name="business" value="lijnvandeliefde@gmail.com">
+        <input type="hidden" name="item_name" value="Handgemaakte kaars">
+        <input type="hidden" name="amount" value="3.85">
+        <input type="hidden" name="currency_code" value="EUR">
+
+        <label>Aantal:</label><br>
+        <input type="number" name="quantity" value="1" min="1"
+          style="padding:8px; width:80px; border-radius:10px; border:1px solid #ccc; margin-bottom:10px;">
+
+        <br>
+        <input type="submit" value="Bestellen & betalen" class="betaalknop">
+      </form>
+    </div>
+
+    <!-- Kaarsenboxen -->
+    <div class="product">
+      <div class="badge">Kaarsenboxen</div>
+      <h3>🎁 Kaarsenboxen (giftbox)</h3>
+      <p>Luxe box met meerdere kaarsen + extraatjes zoals kaartje of droogbloemen.</p>
+      <p><strong>Perfect voor:</strong> verjaardag, housewarming, relatiegeschenk.</p>
+      <p><strong>Prijs per box:</strong> €15,00</p>
+
+      <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
+        <input type="hidden" name="cmd" value="_xclick">
+        <input type="hidden" name="business" value="lijnvandeliefde@gmail.com">
+        <input type="hidden" name="item_name" value="Kaarsenbox">
+        <input type="hidden" name="amount" value="15.00">
+        <input type="hidden" name="currency_code" value="EUR">
+
+        <label>Aantal:</label><br>
+        <input type="number" name="quantity" value="1" min="1"
+          style="padding:8px; width:80px; border-radius:10px; border:1px solid #ccc; margin-bottom:10px;">
+
+        <br>
+        <input type="submit" value="Bestellen & betalen" class="betaalknop">
+      </form>
+    </div>
+  </section>
+
+  <!-- VERHUUR -->
+  <section id="verhuur" style="display:none;">
+    <h2>Verhuur</h2>
+
+    <div class="product">
+      <div class="badge badge-verhuur">💐 Verhuur</div>
+      <h3>Trouwboeketten Verhuur</h3>
+      <p>Prachtige, duurzame boeketten voor ceremonie en foto's. Klassiek tot boho.</p>
+      <p><strong>Prijs:</strong> vanaf €49 | Regio Rotterdam | Ophalen/leveren.</p>
+      <button onclick="koop('Trouwboeketten verhuur')">Beschikbaarheid</button>
+    </div>
+
+    <div class="product">
+      <div class="badge badge-verhuur">🎤 Verhuur</div>
+      <h3>Audio Gastenboeken Verhuur</h3>
+      <img src="https://i.postimg.cc/LXPt1cxc/lijnvandeliefde10.png" alt="Audio gastenboek Lijn van de Liefde" class="product-foto">
+      <p>Alternatief voor gewoon gastenboek! Gasten spreken berichten in → USB + app.</p>
+      <p><strong>Prijs:</strong> €75 per 3 dagen (ACTIE!) incl. verzenden en retourneren. Langer gebruik? Vraag offerte! | Inclusief sign.</p>
+      <button onclick="koop('Audio gastenboeken verhuur')">Boek datum</button>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="display:none;">
+    <h2>📩 Contact & Offerte</h2>
+    <p class="cta">Vraag offerte aan voor bedankjes of check verhuur beschikbaarheid!</p>
+    <p>Regio Rotterdam/Spijkenisse | E-mail: <a href="mailto:lijnvandeliefde@gmail.com">lijnvandeliefde@gmail.com</a> | Tel: +31 6 12345678</p>
+    <form style="max-width:500px; margin:0 auto;">
+      <input type="text" placeholder="Jouw naam" style="padding:12px; margin:8px; border-radius:10px; border:none; width:100%; box-sizing:border-box;"><br>
+      <input type="email" placeholder="E-mail of telefoon" style="padding:12px; margin:8px; border-radius:10px; border:none; width:100%; box-sizing:border-box;"><br>
+      <input type="text" placeholder="Wat wil je? (bijv. 100 trouwbedankjes, audio gastenboek 15-6)" style="padding:12px; margin:8px; border-radius:10px; border:none; width:100%; box-sizing:border-box;"><br>
+      <textarea placeholder="Extra wensen (kleuren, budget, datum, aantal...)" style="padding:12px; margin:8px; border-radius:10px; border:none; width:100%; height:120px; box-sizing:border-box;"></textarea><br>
+      <button type="button" onclick="verstuurBericht()" style="width:100%;">Offerte Aanvragen / Boeken</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Lijn van de Liefde – Spijkenisse/Rotterdam | 💕 Handgemaakt met liefde</p>
+  </footer>
+
+  <!-- Chatknop -->
+  <div id="chat-knop" onclick="openChat()">💬</div>
+
+  <!-- Chatvenster -->
+  <div id="chat-box">
+    <div id="chat-header">
+      Lijn van de Liefde Chat
+      <span onclick="closeChat()" style="float:right; cursor:pointer;">✖</span>
+    </div>
+    <div id="chat-messages">
+      <div class="bot">Hallo! Hoe kan ik je helpen? 💕<br>
+        Je kunt bijvoorbeeld vragen:<br>
+        • Prijzen<br>
+        • Verhuur<br>
+        • Bedankjes<br>
+        • Kaarsen<br>
+        • Contact</div>
+    </div>
+    <input id="chat-input" type="text" placeholder="Typ je bericht..." onkeypress="handleKey(event)">
+  </div>
+
+  <script>
+    function verbergAlles() {
+      document.getElementById('home').style.display = 'none';
+      document.getElementById('trouwbedankjes').style.display = 'none';
+      document.getElementById('geboortebedankjes').style.display = 'none';
+      document.getElementById('bloemen-gift').style.display = 'none';
+      document.getElementById('verhuur').style.display = 'none';
+      document.getElementById('contact').style.display = 'none';
+    }
+
+    function toonHome() {
+      verbergAlles();
+      document.getElementById('home').style.display = 'block';
+    }
+
+    function toonTrouwbedankjes() {
+      verbergAlles();
+      document.getElementById('trouwbedankjes').style.display = 'block';
+    }
+
+    function toonGeboortebedankjes() {
+      verbergAlles();
+      document.getElementById('geboortebedankjes').style.display = 'block';
+    }
+
+    function toonBloemenGift() {
+      verbergAlles();
+      document.getElementById('bloemen-gift').style.display = 'block';
+    }
+
+    function toonVerhuur() {
+      verbergAlles();
+      document.getElementById('verhuur').style.display = 'block';
+    }
+
+    function toonContact() {
+      verbergAlles();
+      document.getElementById('contact').style.display = 'block';
+    }
+
+    function koop(product) {
+      alert('Perfect! Stuur je wensen via het contactformulier, dan krijg je binnen 24u reactie met prijs en beschikbaarheid. 💕\n\nProduct: ' + product);
+    }
+
+    function verstuurBericht() {
+      alert('Bericht ontvangen! Ik reageer binnen 24 uur met offerte/prijzen. ❤️');
+    }
+
+    // Chat
+    function openChat() {
+      document.getElementById("chat-box").style.display = "flex";
+    }
+
+    function closeChat() {
+      document.getElementById("chat-box").style.display = "none";
+    }
+
+    function handleKey(e) {
+      if (e.key === "Enter") {
+        sendMessage();
+      }
+    }
+
+    function botAntwoord(text) {
+      text = text.toLowerCase();
+      if (text.includes("prijs") || text.includes("kosten")) {
+        return "De prijzen zijn afhankelijk van het product en het aantal. Vul het contactformulier in voor een offerte. Antwoord binnen 24 uur 💕";
+      }
+      if (text.includes("verhuur") || text.includes("huren") || text.includes("boeken")) {
+        return "Wij verhuren:\n• Trouwboeketten vanaf €49\n• Audio gastenboek €75 voor 3 dagen\nVoor welke datum wil je huren?";
+      }
+      if (text.includes("bedank") || text.includes("gastgeschenk")) {
+        return "Onze bedankjes zijn beschikbaar vanaf:\n• Bruiloft: vanaf 50 stuks\n• Geboorte: vanaf 25 stuks\nMet namen en datum gepersonaliseerd.";
+      }
+      if (text.includes("kaars")) {
+        return "Wij maken handgemaakte kaarsen in veel kleuren, vormen en geuren. Ook mogelijk met naam of tekst.";
+      }
+      if (text.includes("rotterdam") || text.includes("spijkenisse") || text.includes("lever")) {
+        return "Wij leveren in de regio Rotterdam en Spijkenisse. Ophalen of bezorgen is mogelijk.";
+      }
+      if (text.includes("contact") || text.includes("email") || text.includes("telefoon")) {
+        return "Je kunt ons bereiken via:\nlijnvandeliefde@gmail.com\nOf via het contactformulier op de website.";
+      }
+      if (text.match(/\d{1,2}[-/.]\d{1,2}/)) {
+        return "Super! Vul het contactformulier in voor deze datum, dan controleren we de beschikbaarheid.";
+      }
+      return "Bedankt voor je bericht! Voor exacte prijzen of reserveringen, vul het contactformulier in. 💕";
+    }
+
+    function sendMessage() {
+      let input = document.getElementById("chat-input");
+      let text = input.value.trim();
+      if (!text) return;
+      let messages = document.getElementById("chat-messages");
+      let userMsg = document.createElement("div");
+      userMsg.className = "user";
+      userMsg.textContent = text;
+      messages.appendChild(userMsg);
+      let botMsg = document.createElement("div");
+      botMsg.className = "bot";
+      botMsg.textContent = botAntwoord(text);
+      messages.appendChild(botMsg);
+      messages.scrollTop = messages.scrollHeight;
+      input.value = "";
+    }
+
+    // standaard: Home tonen
+    toonHome();
+  </script>
+</body>
+
+</html>
